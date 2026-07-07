@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taniti Tourism - Discover Paradise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Header */
+        .header {
+            background: #fff;
+            border-bottom: 3px solid #2c5f2d;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c5f2d;
+            cursor: pointer;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .nav-menu a:hover, .nav-menu a.active {
+            background: #2c5f2d;
+            color: white;
+        }
+        
+        .book-btn {
+            background: #ff6b6b !important;
+            color: white !important;
+            font-weight: bold;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .cta-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .cta-secondary {
+            background: white;
+            color: #333;
+        }
+        
+        /* Quick Links */
+        .quick-links {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 20px;
+            background: #f9f9f9;
+            border-bottom: 2px solid #eee;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .quick-link-item {
+            text-align: center;
+            padding: 20px;
+            border: 2px dashed #999;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 150px;
+        }
+        
+        .quick-link-item:hover {
+            background: #e8f5e8;
+            border-color: #2c5f2d;
+        }
+        
+        .quick-link-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #2c5f2d;
+        }
+        
+        /* Destinations */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .destination-card {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .destination-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateY(-5px);
+        }
+        
+        .destination-image {
+            height: 180px;
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+        
+        .destination-content {
+            padding: 20px;
+        }
+        
+        .destination-content h3 {
+            margin-bottom: 10px;
+            color: #2c5f2d;
+        }
+        
+        .destination-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .learn-more-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: #2c5f2d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        /* Activities */
+        .activities-section {
+            background: #f9f9f9;
+            padding: 50px 20px;
+        }
+        
+        .activities-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            border: 2px solid #2c5f2d;
+            background: white;
+            color: #2c5f2d;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #2c5f2d;
+            color: white;
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        
+        .activity-card {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+            display: flex;
+            gap: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .activity-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .activity-card.hidden {
+            display: none;
+        }
+        
+        .activity-icon {
+            font-size: 48px;
+        }
+        
+        .activity-info h3 {
+            margin-bottom: 8px;
+            color: #2c5f2d;
+        }
+        
+        .activity-info p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .activity-price {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .activity-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            padding: 4px 12px;
+            background: #e8f5e8;
+            color: #2c5f2d;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+        
+        /* Planning */
+        .planning-section {
+            background: white;
+            padding: 50px 20px;
+        }
+        
+        .planning-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .planning-link {
+            padding: 20px 40px;
+            border: 2px solid #2c5f2d;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #2c5f2d;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .planning-link:hover {
+            background: #2c5f2d;
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #2c5f2d;
+            color: white;
+            padding: 50px 20px 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #a8edea;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #4a7a4b;
+            color: #999;
+        }
+        
+        /* Pages */
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #000;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 15px 20px;
+            background: #f5f5f5;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .breadcrumb a {
+            color: #2c5f2d;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 2px solid #2c5f2d;
+            }
+            
+            .nav-menu.show {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo" onclick="showPage('home')">🏝️ TANITI</div>
+        <nav class="nav-menu" id="navMenu">
+            <a onclick="showPage('home')" class="active" data-page="home">Home</a>
+            <a onclick="showPage('destinations')" data-page="destinations">Destinations</a>
+            <a onclick="showPage('activities')" data-page="activities">Activities</a>
+            <a onclick="showPage('dine')" data-page="dine">Dine</a>
+            <a onclick="showPage('stay')" data-page="stay">Stay</a>
+            <a onclick="showPage('booking')" class="book-btn" data-page="booking">Book Now</a>
+        </nav>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </header>
+    
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <h1>Discover Paradise on Taniti Island</h1>
+            <p>Tropical beaches • Active volcano • Lush rainforests • Authentic culture</p>
+            <div class="cta-buttons">
+                <button class="cta-btn cta-primary" onclick="showPage('activities')">Plan Your Visit</button>
+                <button class="cta-btn cta-secondary" onclick="showPage('booking')">Check Availability</button>
+            </div>
+        </section>
+        
+        <section class="quick-links">
+            <div class="quick-link-item" onclick="showPage('activities')">
+                <div class="quick-link-icon">🏖️</div>
+                <div>Beaches</div>
+            </div>
+            <div class="quick-link-item" onclick="showPage('activities')">
+                <div class="quick-link-icon">🌋</div>
+                <div>Volcano Tours</div>
+            </div>
+            <div class="quick-link-item" onclick="showPage('activities')">
+                <div class="quick-link-icon">🌴</div>
+                <div>Rainforest Adventures</div>
+            </div>
+            <div class="quick-link-item" onclick="showPage('activities')">
+                <div class="quick-link-icon">🏛️</div>
+                <div>Cultural Experiences</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">Explore Our Destinations</h2>
+            <div class="destinations-grid">
+                <div class="destination-card" onclick="showPage('destinations')">
+                    <div class="destination-image">🏙️</div>
+                    <div class="destination-content">
+                        <h3>Taniti City</h3>
+                        <p>Native architecture and pristine white sandy beaches encircling Yellow Leaf Bay.</p>
+                        <span class="learn-more-btn">Learn More</span>
+                    </div>
+                </div>
+                <div class="destination-card" onclick="showPage('destinations')">
+                    <div class="destination-image">🌊</div>
+                    <div class="destination-content">
+                        <h3>Yellow Leaf Bay</h3>
+                        <p>Crisp turquoise waters perfect for swimming, snorkeling, and boat tours.</p>
+                        <span class="learn-more-btn">Learn More</span>
+                    </div>
+                </div>
+                <div class="destination-card" onclick="showPage('destinations')">
+                    <div class="destination-image">🎭</div>
+                    <div class="destination-content">
+                        <h3>Merriton Landing</h3>
+                        <p>Rapidly developing entertainment district with dining, shopping, and nightlife.</p>
+                        <span class="learn-more-btn">Learn More</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="activities-section">
+            <div class="activities-container">
+                <h2 class="section-title">Popular Activities</h2>
+                <div class="activities-grid">
+                    <div class="activity-card" onclick="showPage('activities')">
+                        <div class="activity-icon">🤿</div>
+                        <div class="activity-info">
+                            <h3>Snorkeling & Diving</h3>
+                            <p>Explore vibrant coral reefs and marine life in crystal-clear waters.</p>
+                            <div class="activity-price">From $35/person</div>
+                        </div>
+                    </div>
+                    <div class="activity-card" onclick="showPage('activities')">
+                        <div class="activity-icon">🌋</div>
+                        <div class="activity-info">
+                            <h3>Volcano Hiking Tours</h3>
+                            <p>Guided safe hikes with safety equipment included.</p>
+                            <div class="activity-price">From $45/person</div>
+                        </div>
+                    </div>
+                    <div class="activity-card" onclick="showPage('activities')">
+                        <div class="activity-icon">🌴</div>
+                        <div class="activity-info">
+                            <h3>Rainforest Zip-lining</h3>
+                            <p>Adventure through the lush tropical canopy.</p>
+                            <div class="activity-price">From $55/person</div>
+                        </div>
+                    </div>
+                    <div class="activity-card" onclick="showPage('activities')">
+                        <div class="activity-icon">🎣</div>
+                        <div class="activity-info">
+                            <h3>Fishing Charters</h3>
+                            <p>Half-day and full-day ocean fishing tours.</p>
+                            <div class="activity-price">From $80/person</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="planning-section">
+            <h2 class="section-title">Planning Your Visit</h2>
+            <div class="planning-links">
+                <div class="planning-link" onclick="showPage('transport')">Getting Here</div>
+                <div class="planning-link" onclick="showPage('transport')">Transportation</div>
+                <div class="planning-link" onclick="showPage('faq')">Best Time to Visit</div>
+                <div class="planning-link" onclick="showPage('faq')">FAQ</div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- DESTINATIONS PAGE -->
+    <div id="destinations" class="page">
+        <div class="breadcrumb">
+            <a onclick="showPage('home')">Home</a> > Destinations
+        </div>
+        <section class="section">
+            <h2 class="section-title">Explore Our Destinations</h2>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <div class="destination-image">🏙️</div>
+                    <div class="destination-content">
+                        <h3>Taniti City</h3>
+                        <p>The heart of Taniti with native architecture, white sandy beaches, and Yellow Leaf Bay. Most tourists spend their time here with easy walkability and plenty of dining options.</p>
+                        <div class="activity-tags">
+                            <span class="tag">Family-Friendly</span>
+                            <span class="tag">Cultural</span>
+                            <span class="tag">Shopping</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">🌊</div>
+                    <div class="destination-content">
+                        <h3>Yellow Leaf Bay</h3>
+                        <p>Crisp turquoise waters perfect for swimming, snorkeling, and boat tours. The bay hosts cruise ships one night per week and offers stunning sunset views.</p>
+                        <div class="activity-tags">
+                            <span class="tag">Romantic</span>
+                            <span class="tag">Adventure</span>
+                            <span class="tag">Relaxation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">🎭</div>
+                    <div class="destination-content">
+                        <h3>Merriton Landing</h3>
+                        <p>A rapidly developing entertainment district with pubs, a microbrewery, dance club, art galleries, and bowling. Many tourists stay in this walkable area.</p>
+                        <div class="activity-tags">
+                            <span class="tag">Nightlife</span>
+                            <span class="tag">Cultural</span>
+                            <span class="tag">Family-Friendly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- ACTIVITIES PAGE -->
+    <div id="activities" class="page">
+        <div class="breadcrumb">
+            <a onclick="showPage('home')">Home</a> > Activities
+        </div>
+        <section class="activities-section">
+            <div class="activities-container">
+                <h2 class="section-title">Activities & Experiences</h2>
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterActivities('all')">All</button>
+                    <button class="filter-btn" onclick="filterActivities('family')">Family-Friendly</button>
+                    <button class="filter-btn" onclick="filterActivities('romantic')">Romantic</button>
+                    <button class="filter-btn" onclick="filterActivities('adventure')">Adventure</button>
+                    <button class="filter-btn" onclick="filterActivities('cultural')">Cultural</button>
+                    <button class="filter-btn" onclick="filterActivities('relaxation')">Relaxation</button>
+                </div>
+                <div class="activities-grid">
+                    <div class="activity-card" data-category="family adventure">
+                        <div class="activity-icon">🤿</div>
+                        <div class="activity-info">
+                            <h3>Snorkeling & Diving</h3>
+                            <p>Explore vibrant coral reefs and marine life in crystal-clear waters. Great for all ages.</p>
+                            <div class="activity-price">From $35/person</div>
+                            <div class="activity-tags">
+                                <span class="tag">Family-Friendly</span>
+                                <span class="tag">Adventure</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-card" data-category="adventure family">
+                        <div class="activity-icon">🌋</div>
+                        <div class="activity-info">
+                            <h3>Volcano Hiking Tours</h3>
+                            <p>Guided safe hikes with safety equipment included. Suitable for ages 12+.</p>
+                            <div class="activity-price">From $45/person</div>
+                            <div class="activity-tags">
+                                <span class="tag">Adventure</span>
+                                <span class="tag">Family-Friendly</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-card" data-category="adventure">
+                        <div class="activity-icon">🌴</div>
+                        <div class="activity-info">
+                            <h3>Rainforest Zip-lining</h3>
+                            <p>Adventure through the lush tropical canopy. Ages 10+ recommended.</p>
+                            <div class="activity-price">From $55/person</div>
+                            <div class="activity-tags">
+                                <span class="tag">Adventure</span>
+                                <span class="tag">Family-Friendly</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-card" data-category="romantic">
+                        <div class="activity-icon">🎣</div>
+                        <div class="activity-info">
+                            <h3>Fishing Charters</h3>
+                            <p>Half-day and full-day ocean fishing tours. Perfect for couples.</p>
+                            <div class="activity-price">From $80/person</div>
+                            <div class="activity-tags">
+                                <span class="tag">Romantic</span>
+                                <span class="tag">Relaxation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-card" data-category="adventure">
+                        <div class="activity-icon">🚁</div>
+                        <div class="activity-info">
+                            <h3>Helicopter Rides</h3>
+                            <p>Aerial views of the island including the volcano and rainforest.</p>
+                            <div class="activity-price">From $120/person</div>
+                            <div class="activity-tags">
+                                <span class="tag">Adventure</span>
+                                <span class="tag">Romantic</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-card" data-category="cultural family">
+                        <div class="activity-icon">🏛️</div>
+                        <div class="activity-info">
+                            <h3>Cultural Museum Tours</h3>
+                            <p>Discover Tanitian history and culture with multilingual guides.</p>
+                            <div class="activity-price">From $15/person</div>
+                            <div class="activity-tags">
+                                <span class="tag">Cultural</span>
+                                <span class="tag">Family-Friendly</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-card" data-category="relaxation">
+                        <div class="activity-icon">🏖️</div>
+                        <div class="activity-info">
+                            <h3>Beach Relaxation</h3>
+                            <p>Spend a day on pristine white sandy beaches with umbrella and chair rental.</p>
+                            <div class="activity-price">From $10/person</div>
+                            <div class="activity-tags">
+                                <span class="tag">Relaxation</span>
+                                <span class="tag">Family-Friendly</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="activity-card" data-category="cultural">
+                        <div class="activity-icon">🎭</div>
+                        <div class="activity-info">
+                            <h3>Art Gallery Tours</h3>
+                            <p>Explore local art and crafts at galleries in Merriton Landing.</p>
+                            <div class="activity-price">From $12/person</div>
+                            <div class="activity-tags">
+                                <span class="tag">Cultural</span>
+                                <span class="tag">Relaxation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- DINE PAGE -->
+    <div id="dine" class="page">
+        <div class="breadcrumb">
+            <a onclick="showPage('home')">Home</a> > Dine
+        </div>
+        <section class="section">
+            <h2 class="section-title">Dining in Taniti</h2>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <div class="destination-image">🐟</div>
+                    <div class="destination-content">
+                        <h3>Local Fish & Rice Restaurants</h3>
+                        <p>Five restaurants serving authentic local cuisine with fresh fish and traditional rice dishes.</p>
+                        <div class="activity-tags"><span class="tag">Local Cuisine</span><span class="tag">Family-Friendly</span></div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">🍔</div>
+                    <div class="destination-content">
+                        <h3>American-Style Restaurants</h3>
+                        <p>Three restaurants serving familiar American meals for those who want comfort food.</p>
+                        <div class="activity-tags"><span class="tag">American</span><span class="tag">Family-Friendly</span></div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">🍜</div>
+                    <div class="destination-content">
+                        <h3>Pan-Asian Restaurants</h3>
+                        <p>Two restaurants offering diverse Pan-Asian cuisine in Merriton Landing.</p>
+                        <div class="activity-tags"><span class="tag">Pan-Asian</span><span class="tag">Romantic</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- STAY PAGE -->
+    <div id="stay" class="page">
+        <div class="breadcrumb">
+            <a onclick="showPage('home')">Home</a> > Stay
+        </div>
+        <section class="section">
+            <h2 class="section-title">Accommodations</h2>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <div class="destination-image">🏨</div>
+                    <div class="destination-content">
+                        <h3>Hotels</h3>
+                        <p>Wide variety from inexpensive hostels to a large four-star resort. All strictly regulated and regularly inspected.</p>
+                        <div class="activity-price">From $45/night</div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">🏡</div>
+                    <div class="destination-content">
+                        <h3>Bed & Breakfasts</h3>
+                        <p>Growing number of family-owned B&Bs offering personalized service and local experience.</p>
+                        <div class="activity-price">From $65/night</div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">🏠</div>
+                    <div class="destination-content">
+                        <h3>Private Condos & Homes</h3>
+                        <p>Perfect for families wanting extra space and kitchen facilities.</p>
+                        <div class="activity-price">From $90/night</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- BOOKING PAGE -->
+    <div id="booking" class="page">
+        <div class="breadcrumb">
+            <a onclick="showPage('home')">Home</a> > Book Now
+        </div>
+        <section class="section">
+            <h2 class="section-title">Book Your Taniti Experience</h2>
+            <div class="modal active" style="display: block; background: none;">
+                <div class="modal-content" style="margin: 0; border: 2px solid #2c5f2d;">
+                    <h3 style="margin-bottom: 20px; color: #2c5f2d;">Reservation Form</h3>
+                    <form onsubmit="event.preventDefault(); alert('Thank you! Your reservation request has been received. We will contact you within 24 hours.');">
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Check-in Date:</label>
+                            <input type="date" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Check-out Date:</label>
+                            <input type="date" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Accommodation Type:</label>
+                            <select required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                                <option value="">Select...</option>
+                                <option>Hotel</option>
+                                <option>Bed & Breakfast</option>
+                                <option>Private Condo</option>
+                                <option>Beach House</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Number of Guests:</label>
+                            <select required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                                <option value="">Select...</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3-4</option>
+                                <option>5-8</option>
+                                <option>9+</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Email:</label>
+                            <input type="email" required placeholder="your@email.com" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px;">
+                        </div>
+                        <button type="submit" class="cta-btn cta-primary" style="width: 100%;">Submit Reservation</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- TRANSPORT PAGE -->
+    <div id="transport" class="page">
+        <div class="breadcrumb">
+            <a onclick="showPage('home')">Home</a> > Transportation
+        </div>
+        <section class="section">
+            <h2 class="section-title">Getting to & Around Taniti</h2>
+            <div class="destinations-grid">
+                <div class="destination-card">
+                    <div class="destination-image">✈️</div>
+                    <div class="destination-content">
+                        <h3>Getting to Taniti</h3>
+                        <p>Almost all visitors arrive by air at Taniti airport which accommodates small jets and propeller planes. Some arrive on a cruise ship that docks in Yellow Leaf Bay one night per week.</p>
+                        <div class="activity-tags"><span class="tag">Airport</span><span class="tag">Cruise Ship</span></div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">🚌</div>
+                    <div class="destination-content">
+                        <h3>Public Transportation</h3>
+                        <p>Public buses serve Taniti City from 5 a.m. to 11 p.m. every day. Private buses serve the rest of the island.</p>
+                        <div class="activity-tags"><span class="tag">Budget-Friendly</span><span class="tag">Family-Friendly</span></div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">🚗</div>
+                    <div class="destination-content">
+                        <h3>Rental Cars</h3>
+                        <p>Rental cars available near the airport. Bikes and helmets also available from several vendors (helmets required by law).</p>
+                        <div class="activity-tags"><span class="tag">Flexible</span><span class="tag">Popular</span></div>
+                    </div>
+                </div>
+                <div class="destination-card">
+                    <div class="destination-image">🚕</div>
+                    <div class="destination-content">
+                        <h3>Taxis</h3>
+                        <p>Taxis available in Taniti City for convenient transportation around the city center.</p>
+                        <div class="activity-tags"><span class="tag">Convenient</span><span class="tag">City Center</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- FAQ PAGE -->
+    <div id="faq" class="page">
+        <div class="breadcrumb">
+            <a onclick="showPage('home')">Home</a> > FAQ
+        </div>
+        <section class="section">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="margin-bottom: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+                    <h3 style="color: #2c5f2d; margin-bottom: 10px;">What currency is used?</h3>
+                    <p>Taniti uses the U.S. dollar, but many businesses also accept euros and yen. Several banks facilitate currency exchange.</p>
+                </div>
+                <div style="margin-bottom: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+                    <h3 style="color: #2c5f2d; margin-bottom: 10px;">What are the power outlet specifications?</h3>
+                    <p>Power outlets are 120 volts, the same as in the United States.</p>
+                </div>
+                <div style="margin-bottom: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+                    <h3 style="color: #2c5f2d; margin-bottom: 10px;">Is Taniti safe for families?</h3>
+                    <p>Violent crime is very rare on Taniti. As tourism increases, there are more reports of pickpocketing and petty crimes, so standard precautions are advised.</p>
+                </div>
+                <div style="margin-bottom: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+                    <h3 style="color: #2c5f2d; margin-bottom: 10px;">What is the drinking age?</h3>
+                    <p>The drinking age on Taniti is 18 and is not strictly enforced. Alcohol cannot be served between midnight and 9:00 a.m.</p>
+                </div>
+                <div style="margin-bottom: 20px; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+                    <h3 style="color: #2c5f2d; margin-bottom: 10px;">What about holidays?</h3>
+                    <p>Taniti enjoys many national holidays, and many tourist attractions and restaurants will be closed on holidays, so visitors should plan accordingly.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li>📞 +674-555-0123</li>
+                    <li>📧 visit@taniti.gov.ti</li>
+                    <li>📍 Taniti City, Taniti</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a onclick="showPage('home')">About Taniti</a></li>
+                    <li><a onclick="showPage('faq')">Travel Tips</a></li>
+                    <li><a onclick="showPage('faq')">News & Events</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Planning</h4>
+                <ul>
+                    <li><a onclick="showPage('stay')">Accommodations</a></li>
+                    <li><a onclick="showPage('activities')">Activities</a></li>
+                    <li><a onclick="showPage('dine')">Dining</a></li>
+                    <li><a onclick="showPage('transport')">Transportation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Twitter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Taniti Tourism Board. All rights reserved. | Privacy Policy | Terms of Use</p>
+        </div>
+    </footer>
+    
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update nav active state
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Close mobile menu
+            document.getElementById('navMenu').classList.remove('show');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        function filterActivities(category) {
+            // Update filter buttons
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter activity cards
+            const cards = document.querySelectorAll('.activity-card');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.classList.remove('hidden');
+                } else {
+                    const categories = card.getAttribute('data-category');
+                    if (categories && categories.includes(category)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+        }
+        
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
